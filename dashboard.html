@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://alcdn.msauth.net/browser/2.38.1/js/msal-browser.min.js"></script>
+</head>
+<body>
+
+<nav>
+  <span id="userName"></span>
+  <button onclick="toggleMenu()">☰</button>
+</nav>
+
+<div id="menu" class="hidden">
+  <a href="home.html">Home</a><br>
+  <a href="dashboard.html">Dashboard</a><br>
+  <a href="contact.html">Contact</a><br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+  <h2>Dashboard Page</h2>
+</div>
+
+<script src="auth.js"></script>
+<script src="menu.js"></script>
+<script>
+  const user = checkAuth();
+  document.getElementById("userName").innerText = user.name;
+</script>
+
+</body>
+</html>

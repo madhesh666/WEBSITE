@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://alcdn.msauth.net/browser/2.38.1/js/msal-browser.min.js"></script>
+</head>
+<body>
+
+<nav>
+  <div>
+    <strong id="userName"></strong>
+  </div>
+  <div>
+    <button onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<div id="menu" class="hidden">
+  <a href="home.html">Home</a><br><br>
+  <a href="dashboard.html">Dashboard</a><br><br>
+  <a href="contact.html">Contact</a><br><br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+  <h2>Welcome to Student Portal</h2>
+  <p>This is the home page after Microsoft login.</p>
+</div>
+
+<script src="auth.js"></script>
+<script src="menu.js"></script>
+
+<script>
+  const user = checkAuth();
+  document.getElementById("userName").innerText =
+    "Hello, " + user.name;
+</script>
+
+</body>
+</html>

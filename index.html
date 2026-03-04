@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Portal Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+
+  <h2>Log In As !</h2>
+
+  <div class="role-select">
+    <div class="role active" onclick="selectRole(this)">Student</div>
+    <div class="role" onclick="selectRole(this)">Parent</div>
+    <div class="role" onclick="selectRole(this)">Staff</div>
+  </div>
+
+  <input type="text" placeholder="Enter username">
+  <input type="password" placeholder="Enter password">
+
+  <button onclick="signIn()">Sign In</button>
+
+</div>
+
+<script src="https://alcdn.msauth.net/browser/2.38.1/js/msal-browser.min.js"></script>
+<script src="auth.js"></script>
+
+<script>
+function selectRole(element){
+  document.querySelectorAll('.role').forEach(r=>r.classList.remove('active'));
+  element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
